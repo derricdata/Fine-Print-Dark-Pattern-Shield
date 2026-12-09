@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fine-Print &amp; Dark-Pattern Shield</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            slatebg: '#0b1120',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+  <div class="max-w-5xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 9-7 10-3.5-1-7-5-7-10V7l7-4z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12.5l1.75 1.75L15 10.5" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Fine-Print &amp; Dark-Pattern Shield</h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Uncover hidden fees, auto-renewal traps, and predatory clauses before you sign or pay.</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <!-- Language Toggle -->
+        <div class="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-1">
+          <button type="button" data-lang="English" class="lang-btn px-3 py-1.5 text-xs font-semibold rounded-md bg-indigo-600 text-white transition">English</button>
+          <button type="button" data-lang="Hindi" class="lang-btn px-3 py-1.5 text-xs font-semibold rounded-md text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">हिन्दी (Hindi)</button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggle" type="button" title="Toggle light/dark mode" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Input Panel -->
+    <section class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 space-y-4">
+        <!-- Mode Tabs -->
+        <div class="flex items-center justify-between">
+          <div class="inline-flex rounded-lg bg-slate-200/70 dark:bg-slate-800/80 p-1">
+            <button id="tabPdf" type="button" class="px-4 py-1.5 text-sm font-semibold rounded-md bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition">PDF Contract Dropzone</button>
+            <button id="tabText" type="button" class="px-4 py-1.5 text-sm font-semibold rounded-md text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">Paste Fine Print</button>
+          </div>
+
+          <button id="sampleBtn" type="button" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+            Load Sample Trap Text
+          </button>
+        </div>
+
+        <!-- PDF Dropzone -->
+        <div id="pdfPanel" class="rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/70 p-8 text-center transition hover:border-indigo-500 dark:hover:border-indigo-400 cursor-pointer">
+          <input id="pdfInput" type="file" accept="application/pdf,.pdf" class="hidden" />
+          <div class="mx-auto w-14 h-14 rounded-full bg-indigo-50 dark:bg-indigo-950/60 flex items-center justify-center text-indigo-600 dark:text-indigo-400 mb-4">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+            </svg>
+          </div>
+          <p class="text-base font-semibold">Drag &amp; drop a PDF contract, loan, or rental agreement</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">or <span class="text-indigo-600 dark:text-indigo-400 font-medium underline">browse from your computer</span> (max 15 MB)</p>
+          <p id="selectedFileName" class="mt-3 text-xs font-mono text-emerald-600 dark:text-emerald-400 hidden"></p>
+        </div>
+
+        <!-- Paste Text Panel -->
+        <div id="textPanel" class="hidden space-y-3">
+          <textarea id="rawTextInput" rows="8" placeholder="Paste checkout terms, subscription fine print, or rental clauses here..." class="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <button id="auditTextBtn" type="button" class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-md shadow-indigo-500/20 transition">
+            Audit Fine Print Now
+          </button>
+        </div>
+
+        <!-- Status / Error Banner -->
+        <div id="statusBanner" class="hidden rounded-xl p-4 text-sm flex items-center gap-3"></div>
+      </div>
+
+      <!-- Recent Audits Sidebar -->
+      <aside class="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-5 flex flex-col max-h-[340px]">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Recent Audits</h2>
+          <button id="refreshHistoryBtn" type="button" class="text-xs text-indigo-600 dark:text-indigo-400 hover:underline">Refresh</button>
+        </div>
+        <div id="historyList" class="space-y-2 overflow-y-auto pr-1 text-sm text-slate-500 dark:text-slate-400">
+          <p class="text-xs">Loading recent audits...</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Results Section -->
+    <section id="resultsSection" class="mt-10 hidden space-y-6">
+      <!-- Risk Summary Card -->
+      <div id="summaryCard" class="rounded-2xl border p-6 shadow-sm transition">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2.5">
+              <span id="riskBadge" class="px-3 py-1 rounded-full text-xs font-extrabold tracking-wider uppercase"></span>
+              <span id="metaTag" class="text-xs text-slate-500 dark:text-slate-400"></span>
+            </div>
+            <h2 id="headlineText" class="text-lg sm:text-xl font-bold mt-2"></h2>
+          </div>
+
+          <div class="flex flex-col items-start sm:items-end shrink-0">
+            <span class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Risk Score</span>
+            <div class="flex items-baseline gap-1">
+              <span id="riskScoreValue" class="text-3xl font-black"></span>
+              <span class="text-sm text-slate-500 dark:text-slate-400">/ 100</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+          <div id="riskProgressBar" class="h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 3 Category Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-5">
+          <h3 class="text-sm font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wider mb-3">Hidden Costs &amp; Fees</h3>
+          <div id="hiddenCostsList" class="space-y-3 text-sm"></div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-5">
+          <h3 class="text-sm font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider mb-3">Exit &amp; Renewal Traps</h3>
+          <div id="renewalTrapsList" class="space-y-3 text-sm"></div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-5">
+          <h3 class="text-sm font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider mb-3">Privacy &amp; Rights Flags</h3>
+          <div id="privacyFlagsList" class="space-y-3 text-sm"></div>
+        </div>
+      </div>
+
+      <!-- Questions to Ask -->
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-6">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-3">Questions to Ask Before Signing or Paying</h3>
+        <ol id="questionsList" class="list-decimal list-inside space-y-2 text-sm text-slate-700 dark:text-slate-200"></ol>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let currentLanguage = 'English';
+
+    const SAMPLE_TRAP_TEXT = `SUBSCRIPTION & CHECKOUT TERMS:
+By clicking "Complete Order", you enroll in our Pro Cloud Suite at $9.99 for the first 14 days, automatically converting to an annual $299.00/year plan unless cancelled via certified postal mail at least 30 days prior to renewal. A mandatory $24.95 "Platform Maintenance & Convenience Fee" and a $15.00 "Account Setup Surcharge" apply immediately. Early termination incurs a $120.00 administrative penalty. You waive all rights to class-action lawsuits and agree to binding arbitration in Delaware, and authorize us to share your purchase history and contact details with third-party lending and marketing partners.`;
+
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentLanguage = btn.dataset.lang;
+        document.querySelectorAll('.lang-btn').forEach((b) => {
+          const active = b.dataset.lang === currentLanguage;
+          b.className = active
+            ? 'lang-btn px-3 py-1.5 text-xs font-semibold rounded-md bg-indigo-600 text-white transition'
+            : 'lang-btn px-3 py-1.5 text-xs font-semibold rounded-md text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition';
+        });
+      });
+    });
+
+    const tabPdf = document.getElementById('tabPdf');
+    const tabText = document.getElementById('tabText');
+    const pdfPanel = document.getElementById('pdfPanel');
+    const textPanel = document.getElementById('textPanel');
+
+    function switchMode(mode) {
+      const isPdf = mode === 'pdf';
+      pdfPanel.classList.toggle('hidden', !isPdf);
+      textPanel.classList.toggle('hidden', isPdf);
+      tabPdf.className = isPdf
+        ? 'px-4 py-1.5 text-sm font-semibold rounded-md bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition'
+        : 'px-4 py-1.5 text-sm font-semibold rounded-md text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition';
+      tabText.className = !isPdf
+        ? 'px-4 py-1.5 text-sm font-semibold rounded-md bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition'
+        : 'px-4 py-1.5 text-sm font-semibold rounded-md text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition';
+    }
+
+    tabPdf.addEventListener('click', () => switchMode('pdf'));
+    tabText.addEventListener('click', () => switchMode('text'));
+
+    document.getElementById('sampleBtn').addEventListener('click', () => {
+      switchMode('text');
+      document.getElementById('rawTextInput').value = SAMPLE_TRAP_TEXT;
+    });
+
+    function showStatus(type, message) {
+      const banner = document.getElementById('statusBanner');
+      banner.classList.remove('hidden');
+      if (type === 'loading') {
+        banner.className = 'rounded-xl p-4 text-sm flex items-center gap-3 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800';
+        banner.innerHTML = `<svg class="w-5 h-5 animate-spin shrink-0" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg><span>${escapeHtml(message)}</span>`;
+      } else if (type === 'error') {
+        banner.className = 'rounded-xl p-4 text-sm flex items-center gap-3 bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800';
+        banner.textContent = message;
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    const pdfInput = document.getElementById('pdfInput');
+    pdfPanel.addEventListener('click', () => pdfInput.click());
+
+    pdfPanel.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      pdfPanel.classList.add('border-indigo-500', 'bg-indigo-50/40', 'dark:bg-indigo-950/20');
+    });
+
+    pdfPanel.addEventListener('dragleave', () => {
+      pdfPanel.classList.remove('border-indigo-500', 'bg-indigo-50/40', 'dark:bg-indigo-950/20');
+    });
+
+    pdfPanel.addEventListener('drop', (e) => {
+      e.preventDefault();
+      pdfPanel.classList.remove('border-indigo-500', 'bg-indigo-50/40', 'dark:bg-indigo-950/20');
+      const file = e.dataTransfer.files[0];
+      if (file) uploadPdf(file);
+    });
+
+    pdfInput.addEventListener('change', () => {
+      if (pdfInput.files[0]) uploadPdf(pdfInput.files[0]);
+    });
+
+    async function uploadPdf(file) {
+      const nameEl = document.getElementById('selectedFileName');
+      nameEl.textContent = `Selected: ${file.name}`;
+      nameEl.classList.remove('hidden');
+
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('language', currentLanguage);
+
+      showStatus('loading', `Extracting text & auditing "${file.name}" in ${currentLanguage}...`);
+      try {
+        const res = await fetch('/api/v1/audit/pdf', { method: 'POST', body: formData });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'PDF audit failed');
+        showStatus('clear', '');
+        renderAuditResult(data);
+        loadHistory();
+      } catch (err) {
+        showStatus('error', err.message);
+      }
+    }
+
+    document.getElementById('auditTextBtn').addEventListener('click', async () => {
+      const text = document.getElementById('rawTextInput').value.trim();
+      if (text.length < 20) {
+        showStatus('error', 'Please enter at least 20 characters of contract or checkout text.');
+        return;
+      }
+
+      showStatus('loading', `Auditing text in ${currentLanguage}...`);
+      try {
+        const res = await fetch('/api/v1/audit/text', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            text,
+            language: currentLanguage,
+            source_type: 'text',
+            source_label: 'Web Dropzone Paste'
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Text audit failed');
+        showStatus('clear', '');
+        renderAuditResult(data);
+        loadHistory();
+      } catch (err) {
+        showStatus('error', err.message);
+      }
+    });
+
+    function renderClauseList(containerId, items, emptyLabel) {
+      const el = document.getElementById(containerId);
+      if (!items || items.length === 0) {
+        el.innerHTML = `<p class="text-slate-400 dark:text-slate-500 italic">${escapeHtml(emptyLabel)}</p>`;
+        return;
+      }
+      el.innerHTML = items.map((item) => `
+        <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 p-3 border border-slate-200/80 dark:border-slate-700/70">
+          <p class="font-semibold text-slate-900 dark:text-slate-100">${escapeHtml(item.clause)}</p>
+          <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">${escapeHtml(item.impact)}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderAuditResult(data) {
+      const section = document.getElementById('resultsSection');
+      section.classList.remove('hidden');
+
+      const styles = {
+        GREEN: {
+          card: 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/30',
+          badge: 'bg-emerald-600 text-white',
+          bar: 'bg-emerald-500'
+        },
+        AMBER: {
+          card: 'border-amber-300 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/30',
+          badge: 'bg-amber-500 text-slate-950',
+          bar: 'bg-amber-500'
+        },
+        RED: {
+          card: 'border-rose-300 dark:border-rose-800 bg-rose-50/70 dark:bg-rose-950/30',
+          badge: 'bg-rose-600 text-white',
+          bar: 'bg-rose-500'
+        }
+      };
+
+      const theme = styles[data.risk_level] || styles.AMBER;
+      document.getElementById('summaryCard').className = `rounded-2xl border p-6 shadow-sm transition ${theme.card}`;
+      const badge = document.getElementById('riskBadge');
+      badge.className = `px-3 py-1 rounded-full text-xs font-extrabold tracking-wider uppercase ${theme.badge}`;
+      badge.textContent = `${data.risk_level} RISK`;
+
+      document.getElementById('metaTag').textContent = `${(data.source_type || 'audit').toUpperCase()} • ${data.language || 'English'}${data.source_label ? ' • ' + data.source_label : ''}`;
+      document.getElementById('headlineText').textContent = data.headline;
+      document.getElementById('riskScoreValue').textContent = data.risk_score;
+
+      const bar = document.getElementById('riskProgressBar');
+      bar.className = `h-full rounded-full transition-all duration-500 ${theme.bar}`;
+      bar.style.width = `${Math.min(100, Math.max(1, data.risk_score))}%`;
+
+      renderClauseList('hiddenCostsList', data.hidden_costs, 'No hidden fees detected.');
+      renderClauseList('renewalTrapsList', data.exit_and_renewal_traps, 'No exit or renewal traps detected.');
+      renderClauseList('privacyFlagsList', data.privacy_or_rights_red_flags, 'No severe privacy or rights flags detected.');
+
+      const qList = document.getElementById('questionsList');
+      qList.innerHTML = (data.questions_to_ask || []).map((q) => `<li>${escapeHtml(q)}</li>`).join('');
+
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    async function loadHistory() {
+      const list = document.getElementById('historyList');
+      try {
+        const res = await fetch('/api/v1/history?limit=10');
+        const items = await res.json();
+        if (!Array.isArray(items) || items.length === 0) {
+          list.innerHTML = '<p class="text-xs text-slate-400">No audits recorded yet.</p>';
+          return;
+        }
+
+        const pillColors = {
+          GREEN: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300',
+          AMBER: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300',
+          RED: 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300'
+        };
+
+        list.innerHTML = items.map((item, idx) => `
+          <button type="button" data-idx="${idx}" class="history-item w-full text-left rounded-xl border border-slate-200 dark:border-slate-800 p-3 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded text-[11px] font-bold ${pillColors[item.risk_level] || pillColors.AMBER}">${escapeHtml(item.risk_level)} (${item.risk_score})</span>
+              <span class="text-[11px] text-slate-400">${escapeHtml(item.source_type)} • ${escapeHtml(item.language)}</span>
+            </div>
+            <p class="text-xs font-medium text-slate-800 dark:text-slate-200 mt-1.5 line-clamp-2">${escapeHtml(item.headline)}</p>
+          </button>
+        `).join('');
+
+        list.querySelectorAll('.history-item').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const item = items[Number(btn.dataset.idx)];
+            renderAuditResult({
+              ...item.summary,
+              source_type: item.source_type,
+              source_label: item.source_label,
+              language: item.language
+            });
+          });
+        });
+      } catch {
+        list.innerHTML = '<p class="text-xs text-rose-400">Failed to load audit history.</p>';
+      }
+    }
+
+    document.getElementById('refreshHistoryBtn').addEventListener('click', loadHistory);
+    loadHistory();
+  </script>
+</body>
+</html>

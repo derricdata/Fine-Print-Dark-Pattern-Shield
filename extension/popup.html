@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fine-Print &amp; Dark-Pattern Shield</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="shield-icon">🛡️</div>
+        <div>
+          <h1>Fine-Print Shield</h1>
+          <p class="subtitle">Checkout &amp; T&amp;C Dark-Pattern Auditor</p>
+        </div>
+      </div>
+      <select id="languageSelect" class="select-input" aria-label="Output language">
+        <option value="English">English</option>
+        <option value="Hindi">हिन्दी (Hindi)</option>
+      </select>
+    </header>
+
+    <div class="controls">
+      <button id="scanBtn" class="btn-primary">Scan Current Page</button>
+      <details class="settings">
+        <summary>Backend API Settings</summary>
+        <div class="settings-body">
+          <label for="apiUrlInput">FastAPI Base URL</label>
+          <input id="apiUrlInput" type="url" value="http://127.0.0.1:8000" placeholder="http://127.0.0.1:8000" />
+        </div>
+      </details>
+    </div>
+
+    <div id="statusBox" class="status-box hidden"></div>
+
+    <div id="precheckAlert" class="precheck-alert hidden"></div>
+
+    <main id="resultsContainer" class="results hidden">
+      <div id="summaryCard" class="summary-card">
+        <div class="summary-top">
+          <span id="riskBadge" class="risk-badge"></span>
+          <span id="riskScore" class="risk-score"></span>
+        </div>
+        <p id="headline" class="headline"></p>
+      </div>
+
+      <section class="section">
+        <h2>Hidden Costs &amp; Fees</h2>
+        <div id="hiddenCosts" class="clause-list"></div>
+      </section>
+
+      <section class="section">
+        <h2>Exit &amp; Renewal Traps</h2>
+        <div id="renewalTraps" class="clause-list"></div>
+      </section>
+
+      <section class="section">
+        <h2>Privacy &amp; Rights Flags</h2>
+        <div id="privacyFlags" class="clause-list"></div>
+      </section>
+
+      <section class="section">
+        <h2>Questions to Ask</h2>
+        <ol id="questionsList" class="questions-list"></ol>
+      </section>
+    </main>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

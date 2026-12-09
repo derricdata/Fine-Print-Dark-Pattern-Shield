@@ -1,0 +1,14 @@
+# Python & virtualenvs
+.venv/
+__pycache__/
+*.py[cod]
+
+# Secrets & local databases
+.env
+*.db
+*.sqlite3
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/

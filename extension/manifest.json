@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Fine-Print & Dark-Pattern Shield",
+  "version": "1.0.0",
+  "description": "Scans active checkout pages and Terms & Conditions for hidden fees, pre-checked dark patterns, and auto-renewal traps.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*",
+    "https://*/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Audit This Page for Dark Patterns",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  }
+}
